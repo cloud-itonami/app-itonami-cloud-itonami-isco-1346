@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StaffingSchedule } from './StaffingSchedule.js';
-import type { PerformanceReport } from './PerformanceReport.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isco1346ConceptNode } from './Isco1346ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BranchProfile {
+export namespace Isco1346CrosswalkEdge {
   export type PropertyKeys =
-    | 'branchId'
-    | 'branchName'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entryId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'regionCode'
-    | 'staffCapacity'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly entries: $SingleLinkAccessor<AuditLedgerEntry>;
-    readonly reports: PerformanceReport.ObjectSet;
-    readonly schedules: StaffingSchedule.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco1346ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BranchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly branchId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BranchName'
+     *   display name: 'ConceptNodeId'
      */
-    readonly branchName: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,15 +58,15 @@ export namespace BranchProfile {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entryId: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -84,21 +82,33 @@ export namespace BranchProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly regionCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StaffCapacity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly staffCapacity: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace BranchProfile {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BranchProfile, BranchProfile.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1346CrosswalkEdge, Isco1346CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BranchProfile.Props = keyof BranchProfile.Props,
-  > = $Osdk.Instance<BranchProfile, OPTIONS, K>;
+    K extends keyof Isco1346CrosswalkEdge.Props = keyof Isco1346CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco1346CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BranchProfile.Props = keyof BranchProfile.Props,
+    K extends keyof Isco1346CrosswalkEdge.Props = keyof Isco1346CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BranchProfile extends $ObjectTypeDefinition {
+export interface Isco1346CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BranchProfile';
-  primaryKeyApiName: 'branchId';
+  apiName: 'Isco1346CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BranchProfile.ObjectSet;
-    props: BranchProfile.Props;
-    linksType: BranchProfile.Links;
-    strictProps: BranchProfile.StrictProps;
-    requiredProps: 'branchId';
-    apiName: 'BranchProfile';
-    description: 'The master record for a financial or insurance services branch.';
-    displayName: 'Branch Profile';
+    objectSet: Isco1346CrosswalkEdge.ObjectSet;
+    props: Isco1346CrosswalkEdge.Props;
+    linksType: Isco1346CrosswalkEdge.Links;
+    strictProps: Isco1346CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco1346CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-1346 concepts to external registries.';
+    displayName: 'ISCO-1346 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,32 +160,30 @@ export interface BranchProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      entries: $ObjectMetadata.Link<AuditLedgerEntry, false>;
-      reports: $ObjectMetadata.Link<PerformanceReport, true>;
-      schedules: $ObjectMetadata.Link<StaffingSchedule, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco1346ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'branchId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BranchId'
+       *   display name: 'CanonicalTargetId'
        */
-      branchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BranchName'
+       *   display name: 'ConceptNodeId'
        */
-      branchName: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,15 +193,15 @@ export interface BranchProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
+       *   display name: 'EgressPermitted'
        */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,21 +217,33 @@ export interface BranchProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionCode'
+       *   display name: 'OntologyVerificationState'
        */
-      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StaffCapacity'
+       *   display name: 'RepositoryAnchorId'
        */
-      staffCapacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface BranchProfile extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.BranchProfile';
+    rid: 'ri.Isco1346CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'branchId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BranchProfile = {
+export const Isco1346CrosswalkEdge = {
   type: 'object',
-  apiName: 'BranchProfile',
+  apiName: 'Isco1346CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'branchId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BranchProfile',
+    rid: 'ri.Isco1346CrosswalkEdge',
   },
-} satisfies BranchProfile & { internalDoNotUseMetadata: { rid: string } } as BranchProfile;
+} satisfies Isco1346CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco1346CrosswalkEdge;
