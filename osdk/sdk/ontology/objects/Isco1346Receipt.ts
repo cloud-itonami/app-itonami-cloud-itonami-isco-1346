@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PerformanceReport } from './PerformanceReport.js';
+import type { Isco1346SchemeEntry } from './Isco1346SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CustomerCorrespondence {
+export namespace Isco1346Receipt {
   export type PropertyKeys =
-    | 'bodyDraft'
-    | 'correspondenceId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'reportId'
-    | 'requiresHumanReview'
-    | 'sentAt'
-    | 'subjectLine'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly report: $SingleLinkAccessor<PerformanceReport>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco1346SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BodyDraft'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bodyDraft: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CorrespondenceId'
-     */
-    readonly correspondenceId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace CustomerCorrespondence {
     /**
      *   property status: active
      *
-     *   display name: 'ReportId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reportId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresHumanReview'
+     *   display name: 'ReceiptId'
      */
-    readonly requiresHumanReview: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SentAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sentAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubjectLine'
+     *   display name: 'RootCid'
      */
-    readonly subjectLine: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace CustomerCorrespondence {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CustomerCorrespondence, CustomerCorrespondence.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1346Receipt, Isco1346Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CustomerCorrespondence.Props = keyof CustomerCorrespondence.Props,
-  > = $Osdk.Instance<CustomerCorrespondence, OPTIONS, K>;
+    K extends keyof Isco1346Receipt.Props = keyof Isco1346Receipt.Props,
+  > = $Osdk.Instance<Isco1346Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CustomerCorrespondence.Props = keyof CustomerCorrespondence.Props,
+    K extends keyof Isco1346Receipt.Props = keyof Isco1346Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CustomerCorrespondence extends $ObjectTypeDefinition {
+export interface Isco1346Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CustomerCorrespondence';
-  primaryKeyApiName: 'correspondenceId';
+  apiName: 'Isco1346Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CustomerCorrespondence.ObjectSet;
-    props: CustomerCorrespondence.Props;
-    linksType: CustomerCorrespondence.Links;
-    strictProps: CustomerCorrespondence.StrictProps;
-    requiredProps: 'correspondenceId';
-    apiName: 'CustomerCorrespondence';
-    description: 'A drafted or sent communication to a customer regarding branch services.';
-    displayName: 'Customer Correspondence';
+    objectSet: Isco1346Receipt.ObjectSet;
+    props: Isco1346Receipt.Props;
+    linksType: Isco1346Receipt.Links;
+    strictProps: Isco1346Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco1346Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-1346.';
+    displayName: 'ISCO-1346 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface CustomerCorrespondence extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      report: $ObjectMetadata.Link<PerformanceReport, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco1346SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'correspondenceId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BodyDraft'
+       *   display name: 'CanonicalTargetId'
        */
-      bodyDraft: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CorrespondenceId'
-       */
-      correspondenceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface CustomerCorrespondence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReportId'
+       *   display name: 'OntologyVerificationState'
        */
-      reportId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresHumanReview'
+       *   display name: 'ReceiptId'
        */
-      requiresHumanReview: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SentAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      sentAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubjectLine'
+       *   display name: 'RootCid'
        */
-      subjectLine: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface CustomerCorrespondence extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CustomerCorrespondence';
+    rid: 'ri.Isco1346Receipt';
     status: 'ACTIVE';
-    titleProperty: 'correspondenceId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CustomerCorrespondence = {
+export const Isco1346Receipt = {
   type: 'object',
-  apiName: 'CustomerCorrespondence',
+  apiName: 'Isco1346Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'correspondenceId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CustomerCorrespondence',
+    rid: 'ri.Isco1346Receipt',
   },
-} satisfies CustomerCorrespondence & { internalDoNotUseMetadata: { rid: string } } as CustomerCorrespondence;
+} satisfies Isco1346Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco1346Receipt;

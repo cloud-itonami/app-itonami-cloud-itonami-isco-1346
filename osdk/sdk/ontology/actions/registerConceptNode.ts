@@ -8,17 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace draftCustomerCorrespondence {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bodyDraft: {
-      displayName: 'BodyDraft';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    correspondenceId: {
-      displayName: 'CorrespondenceId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,28 +59,34 @@ export namespace draftCustomerCorrespondence {
       nullable: false;
       type: 'string';
     };
-    reportId: {
-      displayName: 'ReportId';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    requiresHumanReview: {
-      displayName: 'RequiresHumanReview';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    sentAt: {
-      displayName: 'SentAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    subjectLine: {
-      displayName: 'SubjectLine';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +104,16 @@ export namespace draftCustomerCorrespondence {
   };
 
   /**
-   * Creates a new draft customer communication for review.
+   * Deterministically register a ISCO-1346 concept node from the official codebook.
    */
   export interface Params {
-    readonly bodyDraft: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly correspondenceId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +123,15 @@ export namespace draftCustomerCorrespondence {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly reportId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly requiresHumanReview?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sentAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly subjectLine: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace draftCustomerCorrespondence {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new draft customer communication for review.
+     * Deterministically register a ISCO-1346 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: draftCustomerCorrespondence.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<draftCustomerCorrespondence.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new draft customer communication for review.
+ * Deterministically register a ISCO-1346 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} bodyDraft
- * @param {ActionParam.PrimitiveType<"string">} correspondenceId
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [reportId]
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresHumanReview]
- * @param {ActionParam.PrimitiveType<"timestamp">} sentAt
- * @param {ActionParam.PrimitiveType<"string">} subjectLine
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface draftCustomerCorrespondence extends ActionDefinition<draftCustomerCorrespondence.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'draftCustomerCorrespondence';
-    description: 'Creates a new draft customer communication for review.';
-    displayName: 'Draft Customer Correspondence';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-1346 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      CustomerCorrespondence: {
+      Isco1346ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: draftCustomerCorrespondence.ParamsDefinition;
-    rid: 'ri.action.draft-customer-correspondence';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'draft-customer-correspondence';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: draftCustomerCorrespondence.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'draftCustomerCorrespondence';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'draft-customer-correspondence';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const draftCustomerCorrespondence: draftCustomerCorrespondence = {
-  apiName: 'draftCustomerCorrespondence',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'draft-customer-correspondence',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
